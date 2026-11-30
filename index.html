@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case File 1201-2026</title>
+<meta name="description" content="confidential. authorised viewing only.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="CASE FILE 1201-2026">
+<meta property="og:description" content="confidential. authorised viewing only.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%239e2b32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=EB+Garamond:wght@400;500&family=Oswald:wght@500;600&family=Special+Elite&display=swap">
+<style>
+/* layout: one scene at a time, like documentary chapters: dark desk, cream paperwork, red string */
+:root{
+  color-scheme:dark;
+  --black:#0b0b0d; --char:#151518; --panel:#1d1d21; --line:#34333a;
+  --red:#9e2b32; --red-hi:#d0595f; --cream:#e8dfca; --paper:#f1e8d4; --ink:#241e17; --faded:#6d6253;
+  --text:#e4ddd0; --muted:#a29c92;
+  --type:"Special Elite","Courier Prime","Courier New",monospace;
+  --mono:"Courier Prime","Courier New",monospace;
+  --head:"Oswald","Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif;
+  --serif:"EB Garamond",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--text);font-family:var(--mono);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body.locked{overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+
+/* film grain, scanlines, vignette */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.vignette{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);z-index:55}
+.scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);opacity:.5}
+.grain{inset:-60px;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-31px,17px)}50%{transform:translate(23px,-29px)}75%{transform:translate(-13px,-11px)}100%{transform:translate(0,0)}}
+.glitch{z-index:58;background:var(--black);opacity:0;visibility:hidden}
+.glitch.on{visibility:visible;animation:glitch .62s ease both}
+.glitch::after{content:"";position:absolute;left:0;right:0;top:0;height:18%;background:repeating-linear-gradient(0deg,rgba(232,223,202,.22) 0 2px,transparent 2px 5px,rgba(158,43,50,.28) 5px 6px,transparent 6px 11px)}
+.glitch.on::after{animation:roll .62s steps(7) both}
+@keyframes glitch{0%{opacity:0}35%,60%{opacity:1}100%{opacity:0}}
+@keyframes roll{from{transform:translateY(-20vh)}to{transform:translateY(110vh)}}
+
+/* cctv bar */
+.cctv{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-block:calc(env(safe-area-inset-top,0px) + 8px) 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(var(--black) 70%,rgba(11,11,13,0));font-size:.72rem;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.rec{display:flex;align-items:center;gap:7px;color:var(--text)}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--red-hi);animation:blink 1.4s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+
+/* scenes */
+main{position:relative;z-index:1}
+.scene{max-width:560px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;gap:22px;
+  padding-block:calc(env(safe-area-inset-top,0px) + 58px) calc(env(safe-area-inset-bottom,0px) + 36px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scene.in>*{animation:surface .7s ease both}
+.scene.in>*:nth-child(2){animation-delay:.08s}.scene.in>*:nth-child(3){animation-delay:.16s}.scene.in>*:nth-child(4){animation-delay:.24s}
+@keyframes surface{from{opacity:0;transform:translateY(14px)}}
+.chapter{display:flex;flex-direction:column;gap:6px}
+.chapter small{color:var(--red-hi);font-size:.78rem;letter-spacing:.2em}
+.chapter h2{font-family:var(--head);font-size:clamp(2rem,10vw,2.9rem);line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+.chapter p{color:var(--muted);font-size:.95rem}
+
+.btn{display:block;width:100%;border:1px solid var(--red);background:var(--red);color:#fbf3e6;font-family:var(--head);letter-spacing:.16em;text-transform:uppercase;font-size:1rem;padding:15px 18px;min-height:52px;border-radius:2px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-size:.85rem;min-height:46px;padding:11px}
+.nav{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px}
+
+/* paperwork */
+.paper{position:relative;background:var(--paper);color:var(--ink);padding:24px 20px;border-radius:2px;box-shadow:0 22px 40px -18px #000,0 2px 0 #c9bd9f;
+  background-image:radial-gradient(90% 60% at 100% 0,rgba(150,120,70,.16),transparent 70%),radial-gradient(70% 50% at 0 100%,rgba(150,120,70,.18),transparent 70%)}
+.stamp{display:inline-block;border:3px double var(--red);color:var(--red);font-family:var(--head);font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:3px 12px;transform:rotate(-8deg);font-size:1.05rem;line-height:1.5;opacity:.9}
+.slam{animation:slam .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes slam{from{opacity:0;transform:rotate(-22deg) scale(2.6)}}
+.fields{display:flex;flex-direction:column}
+.fields>div{border-bottom:1px dashed rgba(36,30,23,.35);padding:9px 0}
+.fields dt{font-size:.72rem;letter-spacing:.14em;color:var(--faded);font-weight:700}
+.fields dd{font-family:var(--type);font-size:1.12rem;line-height:1.4}
+
+/* ---- cold open ---- */
+#s0{justify-content:center}
+.typed{font-family:var(--type);font-size:clamp(1.25rem,5.8vw,1.6rem);line-height:1.6;white-space:pre-wrap;min-height:13em}
+.typed.done{min-height:0}
+.cursor{display:inline-block;width:.55em;height:1.05em;background:var(--red-hi);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.folder{position:relative;margin-top:30px;background:#b99f72;border-radius:3px 10px 10px 10px;padding:12px;box-shadow:0 28px 50px -20px #000;animation:drop .9s cubic-bezier(.2,.9,.3,1) both}
+.folder::before{content:"CASE 1201-2026";position:absolute;left:0;bottom:100%;background:#b99f72;color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.14em;padding:6px 18px 3px;border-radius:8px 14px 0 0}
+@keyframes drop{from{opacity:0;transform:translateY(40px) rotate(3deg) scale(.94)}}
+.folder .paper{box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.folder h1{font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,8.4vw,2.4rem);line-height:1.15;text-transform:uppercase;margin:14px 0 8px}
+.folder .btn{margin-top:18px}
+.skip{align-self:center;border:0;background:none;color:var(--muted);font-size:.8rem;letter-spacing:.14em;padding:14px 20px;text-decoration:underline;text-underline-offset:4px}
+
+/* ---- report ---- */
+.redact{display:inline-block;max-width:100%;border:0;padding:3px 10px;background:#0f0d0b;color:#d9cfb8;font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;min-height:34px;text-align:left}
+.redact.open{background:transparent;color:var(--ink);font-family:var(--type);font-size:1.12rem;letter-spacing:0;padding:0;min-height:0;cursor:default;animation:declass .6s ease}
+@keyframes declass{from{background:#0f0d0b;color:transparent}}
+.report-text{margin-top:16px;font-size:1.02rem}
+.subhead{font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;margin:18px 0 4px;color:var(--red)}
+
+/* ---- timeline ---- */
+.line{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:22px}
+.line::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--red)}
+.entry{position:relative}
+.entry::before{content:"";position:absolute;left:-23px;top:18px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ee8d90,var(--red) 60%,#5c1519);box-shadow:0 0 0 4px var(--black)}
+.tape{width:100%;display:block;text-align:left;border:1px solid var(--line);background:var(--panel);padding:0;border-radius:3px;overflow:hidden;transition:transform .2s,border-color .2s}
+.tape:active{transform:scale(.98)}
+.tape .meta{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;background:#000;font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.tape .body{display:block;padding:14px}
+.tape .date{display:block;color:var(--red-hi);font-size:.8rem;letter-spacing:.12em}
+.tape strong{display:block;font-family:var(--head);font-weight:500;font-size:1.45rem;text-transform:uppercase;line-height:1.25}
+.tape .play{display:block;margin-top:8px;font-size:.8rem;letter-spacing:.14em;color:var(--muted)}
+.tape .reveal{display:block;margin-top:10px;background:var(--paper);color:var(--ink);padding:14px;font-family:var(--type);font-size:1.02rem;animation:surface .55s ease both}
+.tape[aria-expanded="true"]{border-color:var(--red)}
+.tape[aria-expanded="true"] .play{display:none}
+
+.clipping{position:relative;background:#d9d1bd;color:#1c1915;padding:14px 16px;font-family:var(--serif);transform:rotate(-1.4deg);box-shadow:0 14px 26px -14px #000;
+  clip-path:polygon(0 2%,12% 0,27% 1.5%,45% 0,63% 2%,82% .3%,100% 1.4%,99% 97%,86% 100%,70% 98%,52% 100%,34% 98.4%,17% 100%,1% 98%)}
+.clipping.r{transform:rotate(1.3deg)}
+.clipping .mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;border-top:2px solid #1c1915;border-bottom:1px solid #1c1915;font-size:.72rem;letter-spacing:.08em;padding:2px 0;text-transform:uppercase}
+.clipping h3{font-family:var(--head);font-weight:600;font-size:1.5rem;line-height:1.15;text-transform:uppercase;margin:8px 0 4px}
+.clipping p{font-size:1.02rem;line-height:1.35}
+
+/* ---- evidence board ---- */
+.tally{font-size:.8rem;letter-spacing:.14em;color:var(--red-hi)}
+.board{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;row-gap:34px;padding:26px 12px 50px;border:8px solid #2b211a;border-radius:4px;
+  background:radial-gradient(rgba(255,240,210,.05) 1px,transparent 1.5px) 0 0/9px 9px,#18130f}
+.strings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.strings path{fill:none;stroke:#b8333b;stroke-width:1.8;filter:drop-shadow(0 2px 1px rgba(0,0,0,.7))}
+.exhibit{position:relative;z-index:1;border:0;background:var(--paper);color:var(--ink);padding:24px 8px 12px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 12px 20px -8px #000;transform:rotate(var(--r));transition:transform .2s}
+.exhibit:nth-of-type(even){top:26px}
+.exhibit:active{transform:rotate(0) scale(.96)}
+.exhibit::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f09a9c,var(--red) 60%,#531216);box-shadow:0 5px 6px rgba(0,0,0,.55)}
+.exhibit small{font-size:.7rem;letter-spacing:.14em;color:var(--red);font-weight:700}
+.exhibit span{font-family:var(--type);font-size:.98rem;line-height:1.3;text-align:center;text-wrap:balance}
+.exhibit.seen{background:#ddd2b8}
+.exhibit.seen::after{content:"REVIEWED";font-family:var(--head);font-size:.66rem;letter-spacing:.14em;color:var(--red);border:1px solid var(--red);padding:0 6px;transform:rotate(-5deg);margin-top:3px}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;overflow-y:auto;padding-block:calc(env(safe-area-inset-top,0px) + 24px) calc(env(safe-area-inset-bottom,0px) + 24px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.modal .paper{margin:auto;width:100%;max-width:420px;animation:drop .5s cubic-bezier(.2,1,.3,1) both;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.modal h3{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.2;text-transform:uppercase}
+.modal .desc{font-family:var(--type);font-size:1.15rem}
+.modal .tag{font-size:.78rem;letter-spacing:.16em;color:var(--red);font-weight:700}
+
+/* ---- witnesses ---- */
+.witness{border-left:0;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.witness .screen{padding:16px 16px 12px;min-height:96px;background:radial-gradient(70% 100% at 50% 0,rgba(255,236,200,.09),transparent),#0f0f12}
+.witness .tc{display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.witness blockquote{margin:0;font-family:var(--type);font-size:1.08rem}
+.third{border-top:3px solid var(--red);padding:9px 16px 11px}
+.third h3{font-family:var(--head);font-size:1.18rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.third p{font-size:.76rem;color:var(--muted);letter-spacing:.08em}
+
+/* ---- interrogation ---- */
+.room{position:relative;border:1px solid var(--line);padding:26px 16px 22px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;gap:16px;
+  background:conic-gradient(from 150deg at 50% -30px,transparent 0,rgba(255,232,184,.17) 18deg,rgba(255,232,184,.17) 42deg,transparent 60deg),#09090b}
+.room.swing{animation:flicker .5s steps(6)}
+@keyframes flicker{20%,60%{filter:brightness(.45)}40%,80%{filter:brightness(1.2)}}
+.qnum{font-size:.76rem;letter-spacing:.18em;color:var(--red-hi);text-align:center}
+.question{font-family:var(--type);font-size:1.45rem;line-height:1.45;text-align:center;min-height:2.9em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.answers{display:flex;flex-direction:column;gap:10px}
+.answers button{border:1px solid #5a554b;background:rgba(232,223,202,.06);border-radius:2px;padding:13px 14px;min-height:50px;text-align:left}
+.answers button:active{transform:scale(.98)}
+.answers button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream);font-weight:700}
+.response{background:var(--paper);color:var(--ink);padding:16px;font-family:var(--type);font-size:1.05rem;animation:surface .45s ease both}
+.response b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--red);margin-bottom:4px}
+
+/* ---- final evidence ---- */
+#s6{justify-content:center;text-align:center}
+.beat{font-family:var(--type);font-size:1.22rem;line-height:1.7;animation:slowin 1.4s ease both}
+.beat.big{font-family:var(--head);font-size:clamp(1.8rem,9vw,2.5rem);line-height:1.25;color:var(--red-hi);letter-spacing:.03em}
+@keyframes slowin{from{opacity:0;filter:blur(6px);transform:translateY(10px)}}
+#beats{display:flex;flex-direction:column;gap:24px}
+
+/* ---- personal statement ---- */
+body.cream{background:#e9dfc9}
+body.cream .cctv{background:linear-gradient(#e9dfc9 70%,rgba(233,223,201,0));color:#6a5d49}
+body.cream .cctv .rec{color:var(--ink)}
+body.cream .vignette{background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(120,90,50,.18))}
+body.cream .scan{display:none}
+.statement{background:#fbf6ea;color:#2b2119;padding:34px 22px 30px;border-radius:3px;box-shadow:0 30px 60px -30px rgba(70,45,20,.55),0 0 0 1px #e1d5ba;animation:unfold 1.5s cubic-bezier(.2,.8,.2,1) both}
+.scene.in>.statement{animation:unfold 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes unfold{from{opacity:0;transform:translateY(50px) scale(.95)}}
+.statement header{text-align:center;border-bottom:1px solid #cdbd9c;padding-bottom:16px;margin-bottom:22px}
+.statement header h2{font-family:var(--head);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;color:#7e2229;line-height:1.5}
+.statement header p{font-size:.74rem;letter-spacing:.14em;color:var(--faded)}
+.letter{font-family:var(--serif);font-size:1.28rem;line-height:1.62;display:flex;flex-direction:column;gap:18px}
+.letter p:first-child{font-size:1.6rem;line-height:1.35;color:#7e2229}
+.letter p:last-child{font-size:1.65rem;color:#7e2229}
+#s7 .btn{background:#7e2229;border-color:#7e2229}
+
+/* ---- final report ---- */
+#s8{text-align:center}
+.findings{text-align:left}
+.findings p{font-family:var(--type);font-size:1.1rem;border-bottom:1px dashed rgba(36,30,23,.35);padding:10px 0}
+.verdict{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0}
+.verdict small{letter-spacing:.24em;color:var(--muted)}
+.modal .stamp{margin:4px 0 8px;transform:rotate(-5deg)}
+.verdict .stamp{transform:rotate(-4deg);color:var(--red-hi);border-color:var(--red-hi);font-size:clamp(1.6rem,8.4vw,2.3rem);padding:8px 14px;letter-spacing:.08em;line-height:1.3;max-width:96%}
+.more{font-family:var(--head);font-size:clamp(1.5rem,7.4vw,2rem);letter-spacing:.08em;line-height:1.35;text-wrap:balance}
+.notification{display:flex;gap:12px;text-align:left;background:var(--paper);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 24px 50px -18px #000,0 0 40px -8px rgba(208,89,95,.45);animation:arrive .8s cubic-bezier(.25,1.4,.45,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(-50px) scale(.85)}}
+.notification .icon{flex:none;width:40px;height:40px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.notification small{display:block;font-size:.72rem;letter-spacing:.1em;color:var(--faded)}
+.notification p{font-family:var(--serif);font-size:1.38rem;line-height:1.4}
+.nowrap{white-space:nowrap}
+.closing{display:flex;flex-direction:column;align-items:center;gap:14px}
+.heart{width:min(250px,70vw);height:auto;overflow:visible}
+.heart .string{fill:var(--red);fill-opacity:0;stroke:var(--red-hi);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s ease 1s forwards,fill 1.4s ease 4s forwards}
+.heart circle{fill:var(--red-hi);opacity:0;animation:fill2 .4s ease .9s forwards}
+.heart g{transform-origin:100px 100px;animation:beat 1.6s ease-in-out 5.2s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fill{to{fill-opacity:.85}}
+@keyframes fill2{to{opacity:1}}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+.fin{font-size:.76rem;letter-spacing:.18em;color:var(--muted);animation:slowin 1.5s ease 4.6s both}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .grain,.glitch{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="fx grain" aria-hidden="true"></div>
+<div class="fx scan" aria-hidden="true"></div>
+<div class="fx vignette" aria-hidden="true"></div>
+<div class="fx glitch" id="glitch" aria-hidden="true"></div>
+
+<div class="cctv" aria-hidden="true">
+  <span class="rec"><i></i>REC · CAM 01</span>
+  <span id="stampTime">--/--/2026</span>
+</div>
+
+<main id="main">
+
+<!-- 0 · cold open -->
+<section class="scene" id="s0" data-date="18/08/2026">
+  <div id="intro">
+    <p class="sr">Every relationship has a beginning. Some are carefully planned. Others happen when you least expect them. This is the story of one such case.</p>
+    <p class="typed" id="typed" aria-hidden="true"></p>
+  </div>
+  <button class="skip" id="skip" type="button">SKIP INTRO</button>
+  <div class="folder" id="folder" hidden>
+    <div class="paper">
+      <span class="stamp slam">Top secret</span>
+      <h1 tabindex="-1">The case of the unexpected boyfriend</h1>
+      <dl class="fields">
+        <div><dt>CASE NUMBER</dt><dd>1201-2026</dd></div>
+        <div><dt>CLASSIFICATION</dt><dd>TOP SECRET</dd></div>
+        <div><dt>SUBJECT</dt><dd>ABDULMALIK</dd></div>
+        <div><dt>INVESTIGATION STATUS</dt><dd>SOLVED · FINDINGS SEALED</dd></div>
+      </dl>
+      <button class="btn" type="button" data-go="1">Open case file</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · case report -->
+<section class="scene" id="s1" data-date="18/08/2026" hidden>
+  <header class="chapter"><small>CHAPTER 1</small><h2 tabindex="-1">The case report</h2><p>Some details are redacted. Tap a black bar to declassify it.</p></header>
+  <article class="paper">
+    <span class="stamp">Confidential</span>
+    <h3 class="subhead">Case summary</h3>
+    <p>An investigation into how an ordinary dating-app match, initially considered just another talking stage, developed into an unexpected romantic relationship.</p>
+    <dl class="fields" style="margin-top:14px">
+      <div><dt>CASE NUMBER</dt><dd>1201-2026</dd></div>
+      <div><dt>SUBJECT</dt><dd>Abdulmalik</dd></div>
+      <div><dt>LEAD INVESTIGATOR</dt><dd>Firdaus</dd></div>
+      <div><dt>DATE OPENED · INITIAL CONTACT</dt><dd>August 18, 2026</dd></div>
+      <div><dt>RELATIONSHIP OFFICIALLY ESTABLISHED</dt><dd><button class="redact" type="button" data-text="November 1, 2026">█████ TAP TO DECLASSIFY</button></dd></div>
+      <div><dt>ANNIVERSARY</dt><dd><button class="redact" type="button" data-text="December 1, 2026">█████ TAP TO DECLASSIFY</button></dd></div>
+    </dl>
+    <h3 class="subhead">Investigator's report</h3>
+    <p class="report-text" style="margin-top:0">Initial contact was made on August 18, 2026. At the time, the investigator did not consider the interaction particularly significant. The subject was initially categorised as another potential talking stage. However, subsequent developments would suggest otherwise.</p>
+  </article>
+  <nav class="nav"><button class="btn" type="button" data-go="2">Review the timeline</button><button class="btn ghost" type="button" data-go="0">Back to case file</button></nav>
+</section>
+
+<!-- 2 · timeline -->
+<section class="scene" id="s2" data-date="18/08/2026" hidden>
+  <header class="chapter"><small>CHAPTER 2</small><h2 tabindex="-1">The timeline</h2><p>Tap each exhibit to play the footage.</p></header>
+  <div class="line">
+    <div class="entry"><button class="tape" type="button" aria-expanded="false"><span class="meta"><span>EXHIBIT 01</span><span>18/08/2026</span></span><span class="body"><span class="date">AUGUST 18, 2026</span><strong>The initial contact</strong><span class="play">▶ PLAY FOOTAGE</span><span class="reveal" hidden>Two strangers matched. The investigator had no particular expectations and assumed this would probably become another talking stage.</span></span></button></div>
+    <aside class="clipping"><div class="mast"><span>The Talking Stage Times</span><span>Aug 18, 2026</span></div><h3>"Let's see how this goes," says investigator</h3><p>Sources report no particular expectations at this time.</p></aside>
+    <div class="entry"><button class="tape" type="button" aria-expanded="false"><span class="meta"><span>EXHIBIT 02</span><span>01/11/2026</span></span><span class="body"><span class="date">NOVEMBER 1, 2026</span><strong>The unexpected development</strong><span class="play">▶ PLAY FOOTAGE</span><span class="reveal" hidden>The subject asked the investigator to be his girlfriend. The request was accepted. The nature of the investigation subsequently changed.</span></span></button></div>
+    <aside class="clipping r"><div class="mast"><span>The Talking Stage Times</span><span>Nov 1, 2026</span></div><h3>Talking stage officially cancelled</h3><p>Investigator confirms she is glad she said yes. Obviously.</p></aside>
+    <div class="entry"><button class="tape" type="button" aria-expanded="false"><span class="meta"><span>EXHIBIT 03</span><span>01/12/2026</span></span><span class="body"><span class="date">DECEMBER 1, 2026</span><strong>The case anniversary</strong><span class="play">▶ PLAY FOOTAGE</span><span class="reveal" hidden>One month since the relationship officially began. The investigation remains ongoing.</span></span></button></div>
+  </div>
+  <nav class="nav"><button class="btn" type="button" data-go="3">Examine the evidence</button><button class="btn ghost" type="button" data-go="1">Back</button></nav>
+</section>
+
+<!-- 3 · evidence board -->
+<section class="scene" id="s3" data-date="01/11/2026" hidden>
+  <header class="chapter"><small>CHAPTER 3</small><h2 tabindex="-1">The evidence board</h2><p>Tap an exhibit to open it.</p></header>
+  <p class="tally" id="tally" aria-live="polite">0 OF 6 EXHIBITS REVIEWED</p>
+  <div class="board" id="board">
+    <svg class="strings" id="strings" aria-hidden="true"></svg>
+    <button class="exhibit" type="button" style="--r:-2.5deg" data-desc="Repeated morning messages were observed. The investigator appears to have developed a particular fondness for them."><small>EXHIBIT A</small><span>The good morning messages</span></button>
+    <button class="exhibit" type="button" style="--r:2deg" data-desc="The subject frequently shares little details about his day. These seemingly ordinary updates have become something the investigator looks forward to."><small>EXHIBIT B</small><span>The random updates</span></button>
+    <button class="exhibit" type="button" style="--r:1.5deg" data-desc="Multiple observations confirm that the subject is patient, calm and soft-spoken. He appears to be the ice to the investigator's fire."><small>EXHIBIT C</small><span>The patience</span></button>
+    <button class="exhibit" type="button" style="--r:-2deg" data-desc="The subject has repeatedly demonstrated an unusual talent for annoying the investigator for absolutely no reason. Motive remains unclear."><small>EXHIBIT D</small><span>The rage-baiting</span></button>
+    <button class="exhibit" type="button" style="--r:-1.5deg" data-desc="Evidence suggests that the subject listens, makes an effort and pays attention. These details have not gone unnoticed."><small>EXHIBIT E</small><span>The intentionality</span></button>
+    <button class="exhibit" type="button" style="--r:2.5deg" data-desc="The subject created an application specifically for the two of them, featuring open-when messages. This evidence may be particularly significant."><small>EXHIBIT F</small><span>The open-when app</span></button>
+  </div>
+  <nav class="nav"><button class="btn" type="button" data-go="4">Hear the witnesses</button><button class="btn ghost" type="button" data-go="2">Back</button></nav>
+</section>
+
+<!-- 4 · witness statements -->
+<section class="scene" id="s4" data-date="01/11/2026" hidden>
+  <header class="chapter"><small>CHAPTER 4</small><h2 tabindex="-1">Witness statements</h2><p>Eight observations, recorded on tape. Identities loosely protected.</p></header>
+  <div id="witnesses" style="display:flex;flex-direction:column;gap:16px"></div>
+  <nav class="nav"><button class="btn" type="button" data-go="5">Interrogate the subject</button><button class="btn ghost" type="button" data-go="3">Back</button></nav>
+</section>
+
+<!-- 5 · interrogation -->
+<section class="scene" id="s5" data-date="01/12/2026" hidden>
+  <header class="chapter"><small>CHAPTER 5</small><h2 tabindex="-1">The interrogation room</h2><p>Subject, please answer honestly.</p></header>
+  <div class="room" id="room">
+    <p class="qnum" id="qnum"></p>
+    <p class="question" id="question" aria-live="polite"></p>
+    <div class="answers" id="answers"></div>
+    <div class="response" id="response" aria-live="polite" hidden><b>INVESTIGATOR'S RESPONSE</b><span id="responseText"></span></div>
+    <button class="btn" id="nextQ" type="button" hidden>Next question</button>
+  </div>
+  <nav class="nav"><button class="btn" id="toFinal" type="button" data-go="6" hidden>Proceed to final evidence</button><button class="btn ghost" type="button" data-go="4">Back</button></nav>
+</section>
+
+<!-- 6 · final evidence -->
+<section class="scene" id="s6" data-date="01/12/2026" hidden>
+  <h2 class="sr" tabindex="-1">The final evidence</h2>
+  <div id="beats" aria-live="polite"></div>
+  <button class="btn" id="beatBtn" type="button" hidden></button>
+</section>
+
+<!-- 7 · personal statement -->
+<section class="scene" id="s7" data-date="01/12/2026" hidden>
+  <article class="statement">
+    <header><p>ATTACHED TO CASE FILE 1201-2026</p><h2 tabindex="-1">Personal statement — Firdaus</h2></header>
+    <div class="letter">
+      <p>happy one month, abdulmalik. ♡</p>
+      <p>first of all, who would have thought we'd get here? because when we matched on the 18th of august, i genuinely wasn't expecting anything in particular. i just thought, oh, another talking stage, let's see how this goes. but well, look at us now. 😭</p>
+      <p>somewhere between getting to know each other, our conversations and all the banter, things developed into something i genuinely enjoy and i'm happy about. and then november 1 happened, and you asked me to be your girlfriend. i'm glad i said yes, obviously.</p>
+      <p>i want you to know that i appreciate you, and not just because you're my boyfriend. i appreciate the person you are. you're so patient, calm, soft-spoken and thoughtful. quite literally the ice to my fire sometimes, which is probably a good thing because one of us has to be reasonable. i love how intentional you are, how you listen and how you make an effort. i notice these things, even when i don't always say them.</p>
+      <p>i also find you ridiculously adorable, although i won't let that get to your head. your good morning messages, the random things you tell me, your little updates and just the fact that you want to share things with me. i like those little moments. i like our banter, our dynamic and how you can be so sweet and then turn around and start rage-baiting me for absolutely no reason. you're actually annoying, but i'll manage.</p>
+      <p>something else i appreciate is how comfortable you've made it for me to express affection. i can tell you i love you without feeling like i'm forcing myself to be vulnerable, and that's not something i take for granted. i don't always have to overthink expressing how i feel, and i like that i can be soft with you while still being entirely myself.</p>
+      <p>i know we're long-distance, so there are a lot of things we haven't experienced together yet. i'm looking forward to actually spending time with you, going on dates, doing random things together and creating memories outside our phones.</p>
+      <p>i'm also looking forward to the little things we haven't experienced yet, like our first proper call. i want to hear your voice, have random conversations, laugh with you in real time and probably annoy you outside of text messages too. there's so much more i want us to experience together, and i'm genuinely looking forward to all of it.</p>
+      <p>we're only one month in, and i know there's still a lot of growing and learning ahead of us. i hope we continue to be patient with each other, communicate, put in the effort and enjoy what we're building.</p>
+      <p>anyway, happy one month to us. i'm glad that what i initially thought would be just another talking stage turned into this. i like having you in my life, i appreciate you and i'm really happy we're doing this.</p>
+      <p>i love you. ❤️</p>
+    </div>
+  </article>
+  <nav class="nav"><button class="btn" type="button" data-go="8">Close the case</button></nav>
+</section>
+
+<!-- 8 · final report -->
+<section class="scene" id="s8" data-date="01/12/2026" hidden>
+  <header class="chapter"><small>CASE 1201-2026</small><h2 tabindex="-1">Final case report</h2></header>
+  <div class="paper findings">
+    <p>CASE STATUS: SOLVED.</p>
+    <p>SUBJECT: ABDULMALIK.</p>
+    <p>FINDINGS: THE SUBJECT HAS OFFICIALLY BECOME SOMEONE VERY IMPORTANT TO THE INVESTIGATOR.</p>
+  </div>
+  <div class="verdict">
+    <small>FINAL VERDICT:</small>
+    <span class="stamp slam" style="animation-delay:1s">"The subject has officially been claimed."</span>
+  </div>
+  <p class="more">ONE MONTH DOWN. MANY MORE TO GO.</p>
+  <button class="btn" id="lastBtn" type="button">1 new notification</button>
+  <div class="closing" id="closing" hidden>
+    <div class="notification" role="status">
+      <span class="icon" aria-hidden="true">♥</span>
+      <div><small>FIRDAUS · NOW</small><p>you're my favourite notification. even when you're being a professional rage-baiter. happy one month, <span class="nowrap">abdulmalik ♡</span></p></div>
+    </div>
+    <svg class="heart" viewBox="0 0 200 200" aria-label="a heart drawn in red string" role="img">
+      <g><path class="string" pathLength="1" d="M100 175C45 138 15 108 15 72C15 45 35 28 59 28C77 28 92 39 100 56C108 39 123 28 141 28C165 28 185 45 185 72C185 108 155 138 100 175Z"/><circle cx="100" cy="175" r="5"/></g>
+    </svg>
+    <p class="fin">THE INVESTIGATION REMAINS ONGOING.</p>
+    <button class="btn ghost" type="button" data-go="7">Read the statement again</button>
+    <button class="btn ghost" type="button" data-go="0">Replay the case</button>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="paper">
+    <span class="tag" id="mTag"></span>
+    <h3 id="mTitle"></h3>
+    <p class="desc" id="mDesc"></p>
+    <span class="stamp slam" style="animation-delay:.35s">Evidence</span>
+    <button class="btn" id="mClose" type="button">Return to board</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var all=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var main=$("main"),modal=$("modal"),current=0,busy=false,timers=[];
+  function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t}
+  function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+
+  /* cctv clock */
+  function two(n){return("0"+n).slice(-2)}
+  function clock(){var d=new Date();$("stampTime").textContent=$("s"+current).getAttribute("data-date")+"  "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}
+  clock();setInterval(clock,1000);
+
+  /* chapter changes */
+  function show(n){
+    clearTimers();closeModal();
+    all(".scene").forEach(function(s){s.hidden=true;s.classList.remove("in")});
+    current=n;var s=$("s"+n);s.hidden=false;void s.offsetWidth;s.classList.add("in");
+    document.body.classList.toggle("cream",n===7);
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=n===7?"#e9dfc9":"#0b0b0d";
+    window.scrollTo(0,0);clock();
+    var h=s.querySelector("h2,h1");if(h&&n>0)h.focus({preventScroll:true});
+    if(n===0)showFolder();
+    if(n===3){requestAnimationFrame(strings);later(strings,900)}
+    if(n===5&&q>=QUESTIONS.length)ask(0);
+    if(n===6)startBeats();
+    if(n===8){$("closing").hidden=true;$("lastBtn").hidden=false}
+  }
+  function go(n,fromHistory){
+    if(busy||n===current)return;
+    if(!fromHistory){try{history.pushState({scene:n},"")}catch(e){}}
+    if(still){show(n);return}
+    busy=true;var g=$("glitch");g.classList.remove("on");void g.offsetWidth;g.classList.add("on");
+    setTimeout(function(){show(n)},270);
+    setTimeout(function(){g.classList.remove("on");busy=false},640);
+  }
+  try{history.replaceState({scene:0},"")}catch(e){}
+  window.addEventListener("popstate",function(e){var n=e.state&&typeof e.state.scene==="number"?e.state.scene:0;busy=false;go(n,true)});
+  all("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(Number(b.getAttribute("data-go")))})});
+
+  /* cold open typewriter */
+  var INTRO="Every relationship has a beginning.\n\nSome are carefully planned.\n\nOthers happen when you least expect them.\n\nThis is the story of one such case.";
+  var typed=$("typed"),typeTimer,introDone=false;
+  function paint(i){typed.textContent=INTRO.slice(0,i);var c=document.createElement("span");c.className="cursor";typed.appendChild(c)}
+  function type(i){
+    if(introDone)return;
+    paint(i);
+    if(i>=INTRO.length){typeTimer=setTimeout(showFolder,1500);return}
+    var ch=INTRO.charAt(i),prev=INTRO.charAt(i-1);
+    typeTimer=setTimeout(function(){type(i+1)},ch==="\n"?(prev==="."?520:60):44);
+  }
+  function showFolder(){
+    introDone=true;clearTimeout(typeTimer);
+    $("intro").hidden=true;$("skip").hidden=true;$("folder").hidden=false;
+  }
+  $("skip").addEventListener("click",showFolder);
+  if(still)showFolder();else typeTimer=setTimeout(function(){type(0)},700);
+
+  /* redactions */
+  all(".redact").forEach(function(b){b.addEventListener("click",function(){b.textContent=b.getAttribute("data-text");b.classList.add("open")})});
+
+  /* timeline */
+  all(".tape").forEach(function(b){b.addEventListener("click",function(){
+    var open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(open));b.querySelector(".reveal").hidden=!open;
+  })});
+
+  /* evidence board + red string */
+  var exhibits=all(".exhibit"),opener=null;
+  function strings(){
+    var board=$("board"),svg=$("strings");if(!board.offsetWidth)return;
+    var pts=exhibits.map(function(e){return[e.offsetLeft+e.offsetWidth/2,e.offsetTop+3]});
+    var low=exhibits.map(function(e){return[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight-6]});
+    var links=[[pts[0],pts[1]],[low[0],pts[3]],[low[1],pts[2]],[pts[2],pts[3]],[low[2],pts[5]],[low[3],pts[4]],[pts[4],pts[5]],[low[4],low[5]]];
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    links.forEach(function(l){
+      var a=l[0],b=l[1],p=document.createElementNS("http://www.w3.org/2000/svg","path");
+      p.setAttribute("d","M"+a[0]+" "+a[1]+"Q"+(a[0]+b[0])/2+" "+((a[1]+b[1])/2+16)+" "+b[0]+" "+b[1]);
+      svg.appendChild(p);
+    });
+  }
+  window.addEventListener("resize",strings);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(strings);
+  function closeModal(){
+    if(modal.hidden)return;
+    modal.hidden=true;main.inert=false;document.body.classList.remove("locked");
+    if(opener)opener.focus({preventScroll:true});
+  }
+  exhibits.forEach(function(b){b.addEventListener("click",function(){
+    opener=b;b.classList.add("seen");
+    $("mTag").textContent=b.querySelector("small").textContent;
+    $("mTitle").textContent=b.querySelector("span").textContent;
+    $("mDesc").textContent=b.getAttribute("data-desc");
+    var n=all(".exhibit.seen").length;
+    $("tally").textContent=n===6?"ALL 6 EXHIBITS REVIEWED":n+" OF 6 EXHIBITS REVIEWED";
+    modal.hidden=false;modal.scrollTop=0;main.inert=true;document.body.classList.add("locked");
+    $("mClose").focus({preventScroll:true});strings();
+  })});
+  $("mClose").addEventListener("click",closeModal);
+  modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+  /* witness statements */
+  var WITNESSES=[
+    ["Patient","The investigator's temper","He is patient with me. Considering I'm the fire in this story, that is a very useful skill."],
+    ["Calm and soft-spoken","The voice of reason","One of us has to be reasonable. He calmly and quietly took the job."],
+    ["Thoughtful and intentional","The investigator's heart","He does things on purpose. I notice, even when she doesn't say it."],
+    ["Funny and adorable","The investigator, reluctantly","He is ridiculously adorable. Please don't let him read this. It will go to his head."],
+    ["A good listener","One of her random stories","I was not ignored. He actually listened, right to the end."],
+    ["Occasionally annoying","The investigator's last nerve","\"Occasionally\" is a very generous word. I would like to know who approved it."],
+    ["Professional rage-baiter","The investigator, again","So sweet one moment. Rage-baiting the next, for absolutely no reason. This is not amateur work."],
+    ["Self-appointed ice to her fire","The fire","He appointed himself my ice. There was no interview. Somehow, it works."]
+  ];
+  WITNESSES.forEach(function(w,i){
+    var el=document.createElement("article");el.className="witness";
+    el.innerHTML='<div class="screen"><div class="tc"><span>TAPE 0'+(i+1)+'</span><span>00:0'+(i+1)+':'+two((i*17+12)%60)+'</span></div><blockquote></blockquote></div><div class="third"><h3></h3><p></p></div>';
+    el.querySelector("blockquote").textContent="“"+w[2].replace(/"/g,"'")+"”";
+    el.querySelector("h3").textContent=w[0];
+    el.querySelector(".third p").textContent="WITNESS: "+w[1].toUpperCase();
+    $("witnesses").appendChild(el);
+  });
+
+  /* interrogation */
+  var QUESTIONS=[
+    ["Do you deny being ridiculously adorable?",[
+      ["Absolutely not.","A full confession. The investigator will pretend this doesn't make you even more adorable."],
+      ["No comment.","Silence noted. Only very adorable people refuse to answer this. Highly suspicious."],
+      ["I plead the fifth.","Plea rejected. This court has seen the evidence. Guilty of being adorable."]]],
+    ["How do you explain the repeated good morning messages?",[
+      ["It's a habit.","A very sweet habit. The investigator orders you to keep it."],
+      ["I wanted to.","Oh. That's really cute. The investigator needs a moment."],
+      ["Next question, please.","Nice try. She's grown fond of them, so we are not moving past this. Keep sending."]]],
+    ["Why do you keep rage-baiting the investigator?",[
+      ["For research purposes.","Research funding denied. Findings so far: she gets annoyed, then adores you anyway."],
+      ["It's in my nature.","Honesty appreciated. You're actually annoying, but she'll manage."],
+      ["No comment.","No comment needed. We have all the evidence. All of it."]]]
+  ];
+  var q=0;
+  function ask(n){
+    q=n;$("response").hidden=true;$("nextQ").hidden=true;
+    if(n>=QUESTIONS.length){
+      $("qnum").textContent="INTERROGATION CONCLUDED";
+      $("question").textContent="Verdict: adorable, annoying and very much suspicious.";
+      $("answers").textContent="";$("toFinal").hidden=false;return;
+    }
+    $("toFinal").hidden=true;
+    $("qnum").textContent="QUESTION "+(n+1)+" OF "+QUESTIONS.length;
+    $("question").textContent=QUESTIONS[n][0];
+    $("answers").textContent="";
+    QUESTIONS[n][1].forEach(function(a){
+      var b=document.createElement("button");b.type="button";b.textContent=a[0];b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){
+        all("#answers button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+        var r=$("response");r.hidden=true;void r.offsetWidth;r.hidden=false;$("responseText").textContent=a[1];
+        $("nextQ").textContent=n===QUESTIONS.length-1?"End interrogation":"Next question";$("nextQ").hidden=false;
+        $("nextQ").scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"});
+      });
+      $("answers").appendChild(b);
+    });
+    var room=$("room");room.classList.remove("swing");void room.offsetWidth;if(n)room.classList.add("swing");
+  }
+  $("nextQ").addEventListener("click",function(){ask(q+1)});
+  ask(0);
+
+  /* final evidence: revealed one part at a time */
+  var PARTS=[
+    {lines:[["After reviewing all available evidence, examining the timeline and interviewing the subject, the investigation has reached its final stage."]],next:"Continue",gap:0},
+    {lines:[["However, one piece of evidence remains."],["THE INVESTIGATOR'S PERSONAL STATEMENT.","big"]],next:"Reveal the evidence",gap:2200},
+    {lines:[["After reviewing all available evidence, interviewing the subject and examining the events leading up to December 1, one conclusion remains."],["This was never really a case about how someone became a boyfriend."],["It was about how someone who was initially just another match became someone important."],["The investigator has requested that the following statement remain attached to the case file."]],next:"Open personal statement",gap:3000}
+  ];
+  var part=0;
+  function playPart(n){
+    part=n;var box=$("beats"),btn=$("beatBtn"),p=PARTS[n],gap=still?0:p.gap;
+    box.textContent="";btn.hidden=true;window.scrollTo(0,0);
+    p.lines.forEach(function(l,i){later(function(){
+      var e=document.createElement("p");e.className="beat"+(l[1]?" "+l[1]:"");e.textContent=l[0];box.appendChild(e);
+      if(i>0)e.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"});
+    },300+i*gap)});
+    later(function(){btn.textContent=p.next;btn.hidden=false;btn.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})},still?350:1500+(p.lines.length-1)*gap);
+  }
+  function startBeats(){playPart(0)}
+  $("beatBtn").addEventListener("click",function(){if(part<PARTS.length-1)playPart(part+1);else go(7)});
+
+  /* the last message */
+  $("lastBtn").addEventListener("click",function(){
+    $("lastBtn").hidden=true;$("closing").hidden=false;
+    $("closing").scrollIntoView({block:"start",behavior:still?"auto":"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
